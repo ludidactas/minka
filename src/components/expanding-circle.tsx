@@ -1,7 +1,7 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { motion } from "framer-motion";
+import { useRef, type CSSProperties } from "react";
+import { motion, useInView } from "framer-motion";
 import { Outlined } from "@/app/custom/outline";
 
 /** Cada pétalo apunta con su esquina menos redondeada al centro de la flor. */
@@ -94,6 +94,12 @@ interface ExpandedPanelProps {
 }
 
 export function ExpandedPanel({ id, image, color, onClose, children }: ExpandedPanelProps) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const finRef = useRef<HTMLDivElement>(null);
+  // Mientras el final del texto no se vea, el borde de abajo se desvanece
+  // para indicar que se puede seguir scrolleando.
+  const llegoAlFinal = useInView(finRef, { root: scrollRef });
+
   return (
     <motion.div
       data-panel-expandido
@@ -124,13 +130,18 @@ export function ExpandedPanel({ id, image, color, onClose, children }: ExpandedP
       </motion.button>
 
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
+        ref={scrollRef}
+        initial={{ opacity: 0, y: 16, "--desvanecido": "0rem" }}
+        animate={{ opacity: 1, y: 0, "--desvanecido": llegoAlFinal ? "0rem" : "8rem" }}
         exit={{ opacity: 0, y: 8 }}
-        transition={{ duration: 0.7, delay: 0.35 }}
-        className="absolute inset-x-0 top-44 bottom-0 z-10 flex flex-col overflow-y-auto overscroll-contain px-6 pb-10 text-white font-fredoka md:top-0 md:p-10"
+        transition={{ duration: 0.7, delay: 0.35, "--desvanecido": { duration: 0.3 } }}
+        style={{ maskImage: "linear-gradient(to bottom, black calc(100% - var(--desvanecido)), transparent)" }}
+        className="absolute inset-x-0 top-44 bottom-0 z-10 flex flex-col overflow-y-auto overscroll-contain px-6 pb-10 text-white font-fredoka md:top-0 md:p-10 xl:bottom-16 min-[131.25rem]:bottom-[calc(2vw+90px)]"
       >
-        <div className="flex max-w-2xl flex-col gap-4 md:my-20">{children}</div>
+        <div className="flex max-w-2xl flex-col gap-4 md:mt-20">
+          {children}
+          <div ref={finRef} className="h-px" />
+        </div>
       </motion.div>
     </motion.div>
   );
