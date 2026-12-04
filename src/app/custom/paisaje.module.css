@@ -1,0 +1,26 @@
+/* Sin animación, el paisaje se ve ya dibujado: los keyframes solo definen
+   el punto de partida. Así también funciona con "reducir movimiento". */
+@media (prefers-reduced-motion: no-preference) {
+  .trazo {
+    stroke-dasharray: 1;
+    animation: dibujar 2s ease-in-out backwards;
+  }
+
+  .relleno {
+    animation: pintar 1.6s ease-out backwards;
+  }
+}
+
+@keyframes dibujar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Parte del color del papel (no de transparente) para que cada montaña
+   tape a las de atrás desde el principio. */
+@keyframes pintar {
+  from {
+    fill: var(--papel);
+  }
+}

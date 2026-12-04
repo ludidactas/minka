@@ -4,7 +4,7 @@ import { WaveDivider } from "./custom/wave-divider";
 
 export default function Home() {
   return (<>
-   <div className="relative overflow-hidden">
+   <div className="relative isolate overflow-hidden">
      <WaveDivider color="#7A1381" edge="top" />
      <Inicio/>
      <WaveDivider color="#7A1381" edge="bottom" />
