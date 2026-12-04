@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react';
 export default function Footer(){
 
     return(
-        <div className="flex flex-col justify-between items-center gap-8 text-white bg-[#7A1381] px-6 py-10 xl:flex-row xl:p-10">
-            <Image width={400} height={400} alt="" src="/img/LogoLema.png"/>
+        <div className="flex flex-col justify-between items-center gap-8 text-white bg-[#7A1381] px-6 py-10 xl:flex-row xl:px-10 xl:py-3">
+            <Image className="xl:w-60" width={400} height={400} alt="" src="/img/LogoLema.png"/>
             <div className="">
                 <div className="flex gap-2 items-center">
                 <Icon icon={"material-symbols:mail-outline"}/>
@@ -19,7 +19,7 @@ export default function Footer(){
                 </div>
                 </div>
             </div>
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-center gap-2 xl:flex-row xl:gap-4">
                 <div className="flex gap-2 items-center">
                     <Icon icon={"boxicons:location"}/>
                     <p>Facultad de Educación y Salud “Dr. Domingo Cabred”</p>
@@ -32,7 +32,7 @@ export default function Footer(){
                     style={{ border: 0 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="max-w-full rounded-lg"
+                    className="max-w-full rounded-lg xl:h-24 xl:w-56"
                 />
             </div>
         </div>

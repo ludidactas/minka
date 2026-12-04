@@ -31,14 +31,14 @@ export function ExpandingCircleMenu({ items, className }: ExpandingCircleMenuPro
   const expandedItem = items.find((item) => item.id === expandedId) ?? null;
 
   return (
-    <div className={cn("relative isolate w-full max-xl:z-10 xl:flex-1 xl:min-h-screen", className)}>
+    <div className={cn("relative isolate w-full max-xl:z-10 xl:min-h-128 xl:flex-1 xl:self-stretch", className)}>
       <div
         className={cn(
           "flex items-center justify-center px-6 pb-20 transition-opacity duration-300 sm:pb-28 xl:absolute xl:inset-0 xl:p-0",
           expandedId ? "opacity-0 pointer-events-none" : "opacity-100"
         )}
       >
-        <div className="relative isolate grid w-full max-w-sm grid-cols-2 gap-3 sm:w-132 sm:max-w-none">
+        <div className="relative isolate grid w-full max-w-sm grid-cols-2 gap-3 sm:w-132 sm:max-w-none xl:w-[clamp(26rem,100dvh-17rem,33rem)]">
           {items.map((item, index) =>
             item.id === expandedId ? (
               // Conserva el lugar en la grilla mientras el pétalo está abierto

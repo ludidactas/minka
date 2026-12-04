@@ -39,7 +39,7 @@ export function CollapsedPetal({
     <button
       type="button"
       onClick={onClick}
-      className="group relative flex aspect-square w-full cursor-pointer flex-col items-center justify-center p-4 text-center font-fredoka text-white outline-none hover:z-10 focus-visible:z-10 sm:p-8"
+      className="group relative flex aspect-square w-full cursor-pointer flex-col items-center justify-center p-4 text-center font-fredoka text-white outline-none hover:z-10 focus-visible:z-10 sm:p-6"
     >
       <motion.div
         layoutId={`panel-${id}`}
