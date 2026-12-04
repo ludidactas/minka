@@ -1,57 +1,85 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { Outlined } from "@/app/custom/outline";
-import { cn } from "@/lib/utils";
 
-interface CollapsedCircleProps {
+/** Cada pétalo apunta con su esquina menos redondeada al centro de la flor. */
+const PETALOS = [
+  { centro: "100% 100%", radios: ["50%", "28%", "6%", "28%"] },
+  { centro: "0% 100%", radios: ["28%", "50%", "28%", "6%"] },
+  { centro: "100% 0%", radios: ["28%", "6%", "28%", "50%"] },
+  { centro: "0% 0%", radios: ["6%", "28%", "50%", "28%"] },
+] as const;
+
+interface CollapsedPetalProps {
   id: string;
   image: string;
   label: string;
-  /** Posición del círculo desde `sm`, ej. "sm:top-[15%] sm:left-1/2". */
-  position: string;
-  textSize?: string;
-  circleClassName?: string;
+  /** Invitación a hacer clic que aparece en el hover. */
+  description: string;
+  color: string;
+  /** Lugar en la grilla de 2×2; define hacia dónde apunta el pétalo. */
+  index: number;
   onClick: () => void;
 }
 
-export function CollapsedCircle({
+export function CollapsedPetal({
   id,
   image,
   label,
-  position,
-  textSize = "text-2xl sm:text-3xl",
-  circleClassName,
+  description,
+  color,
+  index,
   onClick,
-}: CollapsedCircleProps) {
+}: CollapsedPetalProps) {
+  const { centro, radios } = PETALOS[index % PETALOS.length];
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className={cn(
-        "relative aspect-square w-full group font-fredoka flex items-center justify-center text-center p-4 cursor-pointer sm:absolute sm:w-48 sm:-translate-x-1/2 sm:-translate-y-1/2",
-        position
-      )}
+      className="group relative flex aspect-square w-full cursor-pointer flex-col items-center justify-center p-4 text-center font-fredoka text-white outline-none hover:z-10 focus-visible:z-10 sm:p-8"
     >
       <motion.div
         layoutId={`panel-${id}`}
-        style={{ borderRadius: 9999 }}
-        className={cn(
-          "absolute inset-0 overflow-hidden bg-white transition-all duration-500 group-hover:scale-120 group-hover:border-8 group-hover:border-yellow-200",
-          circleClassName
-        )}
+        style={{
+          borderTopLeftRadius: radios[0],
+          borderTopRightRadius: radios[1],
+          borderBottomRightRadius: radios[2],
+          borderBottomLeftRadius: radios[3],
+          borderColor: color,
+        }}
+        className="absolute inset-0 overflow-hidden border-4 bg-white transition-[scale] duration-500 group-hover:scale-105 group-focus-visible:scale-105"
       >
         <motion.img
           layoutId={`image-${id}`}
           src={image}
           alt=""
-          style={{ borderRadius: 9999 }}
+          style={{ borderRadius: 0 }}
           className="absolute inset-0 h-full w-full object-cover"
         />
+        {/* El color se abre desde el centro de la flor. Va oscurecido para
+            que el texto blanco se lea sobre cualquiera de los colores. */}
+        <div
+          style={
+            {
+              "--centro": centro,
+              backgroundColor: `color-mix(in srgb, ${color} 65%, black)`,
+            } as CSSProperties
+          }
+          className="absolute inset-0 hidden transition-[clip-path] duration-500 ease-out [clip-path:circle(0%_at_var(--centro))] group-hover:[clip-path:circle(150%_at_var(--centro))] group-focus-visible:[clip-path:circle(150%_at_var(--centro))] motion-reduce:transition-none sm:block"
+        />
       </motion.div>
-      <Outlined outlineColor="black" className={cn("relative text-white", textSize)}>
+      <Outlined outlineColor="black" className="relative text-xl sm:text-3xl">
         {label}
       </Outlined>
+      {/* 0fr → 1fr: el texto se despliega y empuja el título hacia arriba */}
+      <span className="relative hidden grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-500 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 motion-reduce:transition-none sm:grid">
+        <span className="overflow-hidden">
+          <span className="block pt-2 text-base leading-snug">{description}</span>
+        </span>
+      </span>
     </button>
   );
 }

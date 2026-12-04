@@ -14,8 +14,7 @@ export const circleItems: CircleMenuItem[] = [
     image: "/img/1.jpg",
     label: "¿Qué es Minka?",
     color: "#7A1381",
-    position: "sm:top-[21%] sm:left-1/2",
-    circleClassName: "border-4 border-amber-200",
+    description: "Descubrí qué significa Minka y por qué nos encontramos.",
     content: readContent("que-es-minka.mdx"),
   },
   {
@@ -23,7 +22,7 @@ export const circleItems: CircleMenuItem[] = [
     image: "/img/2.jpg",
     label: "Marco teórico",
     color: "#02588E",
-    position: "sm:top-1/2 sm:left-[21%]",
+    description: "Conocé las ideas que sostienen esta propuesta.",
     content: readContent("marco-teorico.mdx"),
   },
   {
@@ -31,8 +30,7 @@ export const circleItems: CircleMenuItem[] = [
     image: "/img/3.jpg",
     label: "Inscribe tu propuesta",
     color: "#EE7B2A",
-    position: "sm:top-1/2 sm:left-[79%]",
-    textSize: "text-xl sm:text-2xl",
+    description: "Sumate a Minka 2027 y compartí tu actividad.",
     content: readContent("inscribe-tu-propuesta.mdx"),
   },
   {
@@ -40,7 +38,7 @@ export const circleItems: CircleMenuItem[] = [
     image: "/img/4.png",
     label: "Registros",
     color: "#57BCA8",
-    position: "sm:top-[79%] sm:left-1/2",
+    description: "Reviví las ediciones anteriores en fotos y memorias.",
     content: readContent("registros.mdx"),
   },
 ];

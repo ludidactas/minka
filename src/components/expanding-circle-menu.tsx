@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { CollapsedCircle, ExpandedPanel } from "@/components/expanding-circle";
+import { CollapsedPetal, ExpandedPanel } from "@/components/expanding-circle";
 import { MarkdownContent } from "@/components/markdown-content";
 import { cn } from "@/lib/utils";
 
@@ -12,13 +12,14 @@ export interface CircleMenuItem {
   label: string;
   /** Color de fondo que queda al revelarse cuando la imagen se desvanece. */
   color: string;
-  /** Posición del círculo cerrado desde `sm` (en celular van en grilla), ej. "sm:top-[15%] sm:left-1/2". */
-  position: string;
-  textSize?: string;
-  circleClassName?: string;
-  /** Contenido en markdown que se muestra al expandir el círculo. */
+  /** Invitación a hacer clic que aparece en el hover. */
+  description: string;
+  /** Contenido en markdown que se muestra al expandir el pétalo. */
   content: string;
 }
+
+const CHAKANA =
+  "polygon(0 72%, 0 28%, 15% 28%, 15% 15%, 28% 15%, 28% 0, 72% 0, 72% 15%, 85% 15%, 85% 28%, 100% 28%, 100% 72%, 85% 72%, 85% 85%, 72% 85%, 72% 100%, 28% 100%, 28% 85%, 15% 85%, 15% 72%)";
 
 interface ExpandingCircleMenuProps {
   items: CircleMenuItem[];
@@ -37,24 +38,30 @@ export function ExpandingCircleMenu({ items, className }: ExpandingCircleMenuPro
           expandedId ? "opacity-0 pointer-events-none" : "opacity-100"
         )}
       >
-        <div className="grid w-full max-w-sm grid-cols-2 gap-4 text-black sm:relative sm:block sm:h-132 sm:w-132 sm:max-w-none">
-          {items.map((item) =>
+        <div className="relative isolate grid w-full max-w-sm grid-cols-2 gap-3 sm:w-132 sm:max-w-none">
+          {items.map((item, index) =>
             item.id === expandedId ? (
-              // Conserva el lugar en la grilla mientras el círculo está abierto
-              <div key={item.id} className="aspect-square sm:hidden" />
+              // Conserva el lugar en la grilla mientras el pétalo está abierto
+              <div key={item.id} className="aspect-square" />
             ) : (
-              <CollapsedCircle
+              <CollapsedPetal
                 key={item.id}
                 id={item.id}
                 image={item.image}
                 label={item.label}
-                position={item.position}
-                textSize={item.textSize}
-                circleClassName={item.circleClassName}
+                description={item.description}
+                color={item.color}
+                index={index}
                 onClick={() => setExpandedId(item.id)}
               />
             )
           )}
+          {/* Chakana del logo, en el centro de los cuatro pétalos */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-1/2 z-20 size-16 -translate-1/2 bg-[#F2E8D5] sm:size-24"
+            style={{ clipPath: CHAKANA }}
+          />
         </div>
       </div>
 
