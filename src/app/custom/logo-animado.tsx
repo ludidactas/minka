@@ -38,9 +38,8 @@ type Shape = {
 type PathShape = Shape & { d: string };
 type CircleShape = Shape;
 
-/** Centros reales, calculados desde el bounding box de cada grupo */
+/** Centro real, calculado desde el bounding box del grupo */
 const ICON_CENTER = { x: 1672, y: 1884 } as const;
-const RING_CENTER = { x: 1671, y: 1872 } as const;
 
 const ICON_PATHS: PathShape[] = [
   { transform: "matrix(1.03738,0,0,1.03591,-62.7494,-67.2926)", fill: "rojo", d: "M1524.55,1872.44L1492.82,1826.54L1524.55,1726.63C1575.66,1713.94 1626.64,1694.77 1678.59,1726.63L1677.88,1873.93L1524.55,1872.44Z" },
@@ -81,23 +80,28 @@ const ICON_CROSS_MASK: PathShape = {
  *  todas las piezas + aspas, para que la máscara nunca recorte de más. */
 const ICON_MASK_BOUNDS = { x: 1150, y: 1500, width: 850, height: 900 } as const;
 
-/** Los 8 círculos externos, en el orden original (8 → 1) */
+/** Los 8 círculos externos, en sentido horario desde el de arriba.
+ *  Este orden es el de la animación en cadena. */
 const RING_CIRCLES: CircleShape[] = [
-  { transform: "matrix(1.07323,0,0,1.07173,1703.57,-193.493)", fill: "verde" },
-  { transform: "matrix(1.07323,0,0,1.07173,1363.92,144.064)", fill: "aqua" },
   { transform: "matrix(1.07323,0,0,1.07173,1363.92,-531.205)", fill: "naranja" },
+  { transform: "matrix(0.675296,0,0,0.674357,1701.31,359.399)", fill: "amarillo" },
+  { transform: "matrix(1.07323,0,0,1.07173,1703.57,-193.493)", fill: "verde" },
+  { transform: "matrix(0.675296,0,0,0.674357,1698.31,788.722)", fill: "azul" },
+  { transform: "matrix(1.07323,0,0,1.07173,1363.92,144.064)", fill: "aqua" },
+  { transform: "matrix(0.675296,0,0,0.674357,1262.24,795.722)", fill: "violeta" },
   { transform: "matrix(1.07323,0,0,1.07173,1025.7,-193.493)", fill: "blanco" },
   { transform: "matrix(0.675296,0,0,0.674357,1256.24,359.399)", fill: "rojo" },
-  { transform: "matrix(0.675296,0,0,0.674357,1701.31,359.399)", fill: "amarillo" },
-  { transform: "matrix(0.675296,0,0,0.674357,1698.31,788.722)", fill: "azul" },
-  { transform: "matrix(0.675296,0,0,0.674357,1262.24,795.722)", fill: "violeta" },
 ];
 
 export interface TalamoLogoAnimadoProps {
   /** Clases Tailwind. Reemplaza el tamaño por defecto, no lo acumula. */
   className?: string;
-  /** Duración del giro completo del anillo, en segundos */
-  spinDuration?: number;
+  /** Duración del pulso (crecer y volver) de cada círculo, en segundos */
+  pulseDuration?: number;
+  /** Retraso entre un círculo y el siguiente, en segundos */
+  pulseStagger?: number;
+  /** Escala máxima que alcanza cada círculo */
+  pulseScale?: number;
   /** Duración del rebote del ícono central, en segundos */
   bounceDuration?: number;
   /** Intensidad del rebote: 1 = normal, 0.5 = sutil, 2 = exagerado */
@@ -108,31 +112,28 @@ export interface TalamoLogoAnimadoProps {
 
 export default function LogoAnimado({
   className = "h-40 w-40",
-  spinDuration = 4,
+  pulseDuration = 0.5,
+  pulseStagger = 0.12,
+  pulseScale = 1.3,
   bounceDuration = 0.75,
   bounceIntensity = 1,
   label,
 }: TalamoLogoAnimadoProps) {
   const maskId = useId();
   const [hovered, setHovered] = useState<boolean>(false);
-  // Cada hover suma una vuelta: el giro siempre avanza hacia adelante y
-  // aterriza exactamente en la posición original. Con rotate 360 ↔ 0 el
-  // anillo desharía el giro al salir el mouse.
-  const [turns, setTurns] = useState<number>(0);
   const reduceMotion = useReducedMotion();
 
   const handleEnter = (): void => {
     if (reduceMotion) return;
     setHovered(true);
-    setTurns((t) => t + 1);
   };
 
   const k = bounceIntensity;
   const bounceKeyframes: number[] = [
     1,
-    1 + 0.11 * k,
-    1 - 0.05 * k,
+    1 - 0.11 * k,
     1 + 0.05 * k,
+    1 - 0.05 * k,
     1,
   ];
 
@@ -197,27 +198,26 @@ export default function LogoAnimado({
               </motion.g>
             </g>
 
-            {/* ------ CÍRCULOS EXTERNOS: vuelta completa en hover ------ */}
-            <g transform={`translate(${RING_CENTER.x} ${RING_CENTER.y})`}>
-              <motion.g
-                animate={{ rotate: turns * 360 }}
-                transition={{ duration: spinDuration, ease: [0.65, 0, 0.35, 1] }}
-              >
-                <g transform={`translate(${-RING_CENTER.x} ${-RING_CENTER.y})`}>
-                  {RING_CIRCLES.map((circle, i) => (
-                    <g key={`c-${i}`} transform={circle.transform}>
-                      <ellipse
-                        cx={285.472}
-                        cy={1927.66}
-                        rx={56.938}
-                        ry={56.28}
-                        fill={PALETTE[circle.fill]}
-                      />
-                    </g>
-                  ))}
+            {/* ------ CÍRCULOS EXTERNOS: escalan en orden en hover ------ */}
+            {RING_CIRCLES.map((circle, i) => (
+              <g key={circle.fill} transform={circle.transform}>
+                <g transform="translate(285.472 1927.66)">
+                  <motion.ellipse
+                    rx={56.938}
+                    ry={56.28}
+                    fill={PALETTE[circle.fill]}
+                    // null = arranca desde la escala actual, sin saltos
+                    // si se vuelve a entrar a mitad de la animación.
+                    animate={{ scale: hovered ? [null, pulseScale, 1] : 1 }}
+                    transition={{
+                      duration: hovered ? pulseDuration : 0.25,
+                      delay: hovered ? i * pulseStagger : 0,
+                      ease: "easeInOut",
+                    }}
+                  />
                 </g>
-              </motion.g>
-            </g>
+              </g>
+            ))}
 
           </g>
         </g>
