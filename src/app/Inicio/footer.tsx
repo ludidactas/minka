@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react';
 export default function Footer(){
 
     return(
-        <div className="flex justify-between items-center text-white bg-[#7A1381] p-10">
+        <div className="flex flex-col justify-between items-center gap-8 text-white bg-[#7A1381] px-6 py-10 xl:flex-row xl:p-10">
             <Image width={400} height={400} alt="" src="/img/LogoLema.png"/>
             <div className="">
                 <div className="flex gap-2 items-center">
@@ -13,8 +13,10 @@ export default function Footer(){
                 </div>
                 <div className="flex gap-2 items-center">
                 <Icon icon={"mdi:instagram"}/>
-                <p>@minka.recreacion</p>
-                <p>@fororecreacioncordoba</p>
+                <div className="flex flex-wrap gap-x-2">
+                    <p>@minka.recreacion</p>
+                    <p>@fororecreacioncordoba</p>
+                </div>
                 </div>
             </div>
             <div className="flex flex-col items-center gap-2">
@@ -30,7 +32,7 @@ export default function Footer(){
                     style={{ border: 0 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="rounded-lg"
+                    className="max-w-full rounded-lg"
                 />
             </div>
         </div>

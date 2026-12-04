@@ -12,7 +12,7 @@ export interface CircleMenuItem {
   label: string;
   /** Color de fondo que queda al revelarse cuando la imagen se desvanece. */
   color: string;
-  /** Clases de posicionamiento del círculo cerrado, ej. "top-[15%] left-1/2". */
+  /** Posición del círculo cerrado desde `sm` (en celular van en grilla), ej. "sm:top-[15%] sm:left-1/2". */
   position: string;
   textSize?: string;
   circleClassName?: string;
@@ -30,16 +30,19 @@ export function ExpandingCircleMenu({ items, className }: ExpandingCircleMenuPro
   const expandedItem = items.find((item) => item.id === expandedId) ?? null;
 
   return (
-    <div className={cn("relative isolate flex-1 min-h-screen", className)}>
+    <div className={cn("relative isolate w-full max-xl:z-10 xl:flex-1 xl:min-h-screen", className)}>
       <div
         className={cn(
-          "absolute inset-0 flex items-center justify-center transition-opacity duration-300",
+          "flex items-center justify-center px-6 pb-20 transition-opacity duration-300 sm:pb-28 xl:absolute xl:inset-0 xl:p-0",
           expandedId ? "opacity-0 pointer-events-none" : "opacity-100"
         )}
       >
-        <div className="relative h-132 w-132 text-black">
+        <div className="grid w-full max-w-sm grid-cols-2 gap-4 text-black sm:relative sm:block sm:h-132 sm:w-132 sm:max-w-none">
           {items.map((item) =>
-            item.id === expandedId ? null : (
+            item.id === expandedId ? (
+              // Conserva el lugar en la grilla mientras el círculo está abierto
+              <div key={item.id} className="aspect-square sm:hidden" />
+            ) : (
               <CollapsedCircle
                 key={item.id}
                 id={item.id}

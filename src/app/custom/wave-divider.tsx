@@ -30,7 +30,7 @@ export function WaveDivider({ color = "#000", edge = "bottom", className }: Wave
             viewBox="0 0 1000 100"
             preserveAspectRatio="none"
             className={cn(
-                "pointer-events-none absolute left-[-0.1vw] right-[-0.1vw] block h-22.5 w-[calc(100%+0.2vw)] min-[2100px]:h-[calc(2vw+90px)]",
+                "pointer-events-none absolute left-[-0.1vw] right-[-0.1vw] block h-12 sm:h-22.5 w-[calc(100%+0.2vw)] min-[2100px]:h-[calc(2vw+90px)]",
                 edge === "top" ? "top-[-0.1vw]" : "bottom-[-0.1vw]",
                 className
             )}

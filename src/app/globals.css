@@ -122,6 +122,13 @@ p {
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Con un panel a pantalla completa (debajo de xl), la página de atrás no scrollea */
+@media (width < 80rem) {
+  html:has([data-panel-expandido]) {
+    overflow: hidden;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
