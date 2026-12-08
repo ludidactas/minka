@@ -31,7 +31,7 @@ export function ExpandingCircleMenu({ items, className }: ExpandingCircleMenuPro
   const expandedItem = items.find((item) => item.id === expandedId) ?? null;
 
   return (
-    <div className={cn("relative isolate w-full max-xl:z-10 xl:min-h-128 xl:flex-1 xl:self-stretch", className)}>
+    <div className={cn("relative isolate w-full max-xl:z-10 xl:min-h-128 xl:flex-1 xl:self-stretch transition-opacity duration-700 group-data-interfaz-oculta/intro:invisible group-data-interfaz-oculta/intro:opacity-0", className)}>
       <div
         className={cn(
           "flex items-center justify-center px-6 pb-20 transition-opacity duration-300 sm:pb-28 xl:absolute xl:inset-0 xl:p-0",

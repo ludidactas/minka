@@ -41,6 +41,8 @@ const DETALLES =
 
 interface LemaAnimadoProps {
   className?: string;
+  /** Reproduce la animación sin necesidad de hover */
+  activo?: boolean;
   /** Duración del pulso (crecer y volver) de cada letra, en segundos */
   pulseDuration?: number;
   /** Retraso entre una letra y la siguiente, en segundos */
@@ -51,12 +53,14 @@ interface LemaAnimadoProps {
 
 export default function LemaAnimado({
   className,
+  activo = false,
   pulseDuration = 0.5,
   pulseStagger = 0.1,
   pulseScale = 1.12,
 }: LemaAnimadoProps) {
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useReducedMotion();
+  const animando = hovered || (activo && !reduceMotion);
 
   return (
     <svg
@@ -81,10 +85,10 @@ export default function LemaAnimado({
           fill="white"
           fillRule="evenodd"
           // null = arranca desde la escala actual, sin saltos
-          animate={{ scale: hovered ? [null, pulseScale, 1] : 1 }}
+          animate={{ scale: animando ? [null, pulseScale, 1] : 1 }}
           transition={{
-            duration: hovered ? pulseDuration : 0.25,
-            delay: hovered ? i * pulseStagger : 0,
+            duration: animando ? pulseDuration : 0.25,
+            delay: animando ? i * pulseStagger : 0,
             ease: "easeInOut",
           }}
         />

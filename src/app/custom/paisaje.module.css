@@ -9,6 +9,11 @@
   .relleno {
     animation: pintar 1.6s ease-out backwards;
   }
+
+  /* El dibujo espera a que termine la presentación (ver intro.tsx) */
+  :global([data-fondo-en-espera]) :is(.trazo, .relleno) {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes dibujar {

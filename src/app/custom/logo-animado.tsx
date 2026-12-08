@@ -96,6 +96,8 @@ const RING_CIRCLES: CircleShape[] = [
 export interface TalamoLogoAnimadoProps {
   /** Clases Tailwind. Reemplaza el tamaño por defecto, no lo acumula. */
   className?: string;
+  /** Reproduce la animación sin necesidad de hover */
+  activo?: boolean;
   /** Duración del pulso (crecer y volver) de cada círculo, en segundos */
   pulseDuration?: number;
   /** Retraso entre un círculo y el siguiente, en segundos */
@@ -112,6 +114,7 @@ export interface TalamoLogoAnimadoProps {
 
 export default function LogoAnimado({
   className = "h-40 w-40",
+  activo = false,
   pulseDuration = 0.5,
   pulseStagger = 0.12,
   pulseScale = 1.3,
@@ -122,6 +125,7 @@ export default function LogoAnimado({
   const maskId = useId();
   const [hovered, setHovered] = useState<boolean>(false);
   const reduceMotion = useReducedMotion();
+  const animando = hovered || (activo && !reduceMotion);
 
   const handleEnter = (): void => {
     if (reduceMotion) return;
@@ -181,7 +185,7 @@ export default function LogoAnimado({
             {/* ---------- ÍCONO CENTRAL: rebote en hover ---------- */}
             <g transform={`translate(${ICON_CENTER.x} ${ICON_CENTER.y})`}>
               <motion.g
-                animate={hovered ? { scale: bounceKeyframes } : { scale: 1 }}
+                animate={animando ? { scale: bounceKeyframes } : { scale: 1 }}
                 transition={{
                   duration: bounceDuration,
                   times: [0, 0.28, 0.52, 0.76, 1],
@@ -208,10 +212,10 @@ export default function LogoAnimado({
                     fill={PALETTE[circle.fill]}
                     // null = arranca desde la escala actual, sin saltos
                     // si se vuelve a entrar a mitad de la animación.
-                    animate={{ scale: hovered ? [null, pulseScale, 1] : 1 }}
+                    animate={{ scale: animando ? [null, pulseScale, 1] : 1 }}
                     transition={{
-                      duration: hovered ? pulseDuration : 0.25,
-                      delay: hovered ? i * pulseStagger : 0,
+                      duration: animando ? pulseDuration : 0.25,
+                      delay: animando ? i * pulseStagger : 0,
                       ease: "easeInOut",
                     }}
                   />
