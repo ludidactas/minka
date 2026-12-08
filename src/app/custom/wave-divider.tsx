@@ -18,7 +18,7 @@ const WAVE_PATHS = {
 /**
  * Mounted like shapedividers.com dividers: an absolutely-positioned, transparent
  * overlay glued to the edge of its `relative overflow-hidden` parent, overshooting
- * by -0.1vw on every side. That overshoot swallows the sub-pixel rounding gap that
+ * by -0.1vw on every side (at least 2px vertically, for small screens). That overshoot swallows the sub-pixel rounding gap that
  * otherwise shows up as a hairline seam when adjacent sections don't land on exact
  * pixel boundaries — and since the SVG itself has no background, it never needs to
  * match whatever color sits behind it.
@@ -31,7 +31,7 @@ export function WaveDivider({ color = "#000", edge = "bottom", className }: Wave
             preserveAspectRatio="none"
             className={cn(
                 "pointer-events-none absolute left-[-0.1vw] right-[-0.1vw] block h-12 sm:h-22.5 xl:h-16 w-[calc(100%+0.2vw)] min-[131.25rem]:h-[calc(2vw+90px)]",
-                edge === "top" ? "top-[-0.1vw]" : "bottom-[-0.1vw]",
+                edge === "top" ? "top-[min(-0.1vw,-2px)]" : "bottom-[min(-0.1vw,-2px)]",
                 className
             )}
         >

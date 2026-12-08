@@ -125,10 +125,14 @@ export function Paisaje({ className }: { className?: string }) {
       viewBox={`0 0 ${ANCHO} ${ALTO}`}
       preserveAspectRatio="xMidYMid slice"
       fill="none"
-      className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
+      // Termina 2px antes (los tapa la onda): si no, con zoom fraccionado asoma
+      // una línea clara en la unión con el footer.
+      className={cn("pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-2px)] w-full", className)}
       style={{ "--papel": PAPEL, backgroundColor: PAPEL } as CSSProperties}
     >
-      <g opacity={INTENSIDAD}>
+      {/* En columna (debajo de xl) el sol va centrado detrás del logo:
+          50 = mitad del dibujo (800) menos la posición del sol (750) */}
+      <g opacity={INTENSIDAD} className="max-xl:translate-x-[50px]">
         {RAYOS.map((rayo, i) => (
           <path
             key={i}

@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react';
 export default function Footer(){
 
     return(
-        <div className="flex flex-col justify-between items-center gap-8 text-white bg-[#7A1381] px-6 py-10 xl:flex-row xl:px-10 xl:py-3">
-            <Image className="xl:w-60" width={400} height={400} alt="" src="/img/LogoLema.png"/>
+        <div className="-mt-px flex flex-col justify-between items-center gap-4 text-white bg-[#7A1381] px-6 pt-2 pb-6 xl:flex-row xl:px-10 xl:py-3 transition-opacity duration-700 group-data-interfaz-oculta/intro:invisible group-data-interfaz-oculta/intro:opacity-0">
+            <Image className="w-48 xl:w-60" width={400} height={400} alt="" src="/img/LogoLema.png"/>
             <div className="">
                 <div className="flex gap-2 items-center">
                 <Icon icon={"material-symbols:mail-outline"}/>
@@ -32,7 +32,7 @@ export default function Footer(){
                     style={{ border: 0 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="max-w-full rounded-lg xl:h-24 xl:w-56"
+                    className="h-28 max-w-full rounded-lg xl:h-24 xl:w-56"
                 />
             </div>
         </div>
